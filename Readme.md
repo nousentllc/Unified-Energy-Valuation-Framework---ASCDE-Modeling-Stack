@@ -1,5 +1,12 @@
 # Unified Energy Valuation Framework – ASCDE Modeling Stack
 
+## Manuscripts and preservation · December 13, 2026
+
+[Manuscript and PDF catalog](docs/ARTIFACT_CATALOG.md) · [File identities and compilation gaps](docs/artifact-manifest-2026-12-13.json).
+
+The catalog identifies the files actually present and distinguishes manuscript artifacts from code, data, or a web resource.
+
+
 This repository hosts the modeling architecture, scripts, and analytics pipeline for the **Unified Energy Valuation Framework (UEVF)** and **Adaptive System Capacity & Deliverability Evaluation (ASCDE)**. This stack quantifies project viability, reliability-adjusted contribution, and queue dynamics using empirical queue data, probabilistic modeling, and interconnection-specific friction metrics.
 
 ---
