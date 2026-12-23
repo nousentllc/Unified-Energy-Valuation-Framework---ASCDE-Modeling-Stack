@@ -1,5 +1,33 @@
 # Unified Energy Valuation Framework – ASCDE Modeling Stack
 
+## Research guide
+
+Reviewed 23 December 2026 · [Scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) · [Framework definition](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124)
+
+### Manuscript and publication
+
+The UEVF paper defines **Adjusted System-Level Cost of Delivered Electricity** in dollars per value-adjusted MWh. This repository contains a Python screening model. The output column named `ASCDE` uses a different calculation.
+
+### Findings and implications
+
+The code multiplies expected unserved energy (MWh) by the value of lost load (USD/MWh), then divides by capacity (MW) times `AdjustedELCC` (a fraction). The result is **USD per adjusted MW over the input period**. Compare only like periods and energy definitions.
+
+### Verification and Lean coverage
+
+For a direct check of [compute_ascde](uevf/ascde.py), use 10 MWh, USD 10,000/MWh, 100 MW and a factor of 0.5. The score is USD 2,000 per adjusted MW. This arithmetic check covers the Python function. No Lean proof accompanies the pipeline.
+
+### Negative results and counterexamples
+
+Doubling capacity to 200 MW halves that score even if expected unserved energy stays fixed. A lower score alone cannot establish an avoided outage. Zero adjusted capacity makes the ratio undefined.
+
+### Open questions
+
+Which reference system would establish the change in unserved energy caused by a project? A cost per delivered MWh also requires a delivered-energy series and the remaining system costs.
+
+### Versions and reproduction
+
+Start with the [input schema](data/Readme.md) and [runner](main.py). The [three planning studies](docs/index.md#studies) have separate data and replication packages.
+
 [December 2026 grid studies and model inputs](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/) · [Research catalog](https://nousentllc.github.io/Nous-enterprises/#publications)
 
 
@@ -10,52 +38,13 @@
 The catalog identifies the files actually present and distinguishes manuscript artifacts from code, data, or a web resource.
 
 
-This repository hosts the modeling architecture, scripts, and analytics pipeline for the **Unified Energy Valuation Framework (UEVF)** and **Adaptive System Capacity & Deliverability Evaluation (ASCDE)**. This stack quantifies project viability, reliability-adjusted contribution, and queue dynamics using empirical queue data, probabilistic modeling, and interconnection-specific friction metrics.
+## What the runner writes
 
----
-
-## 🧠 Core Concepts
-
-- **UEVF-IQ**: A predictive scoring model that converts raw interconnection queue data into reliability- and finance-adjusted viability scores.
-- **ELCC Calibration**: Effective Load Carrying Capability modeled by technology, season, and ISO penetration saturation.
-- **ASCDE ($/MWh)**: A monetized reliability value metric based on the project’s ability to reduce Expected Unserved Energy (EUE) under probabilistic demand/generation scenarios.
-- **Queue Survival Entropy (bits)**: An information-theoretic measure of uncertainty across queue cohorts or vintages.
-
----
-
-## 📁 Repository Structure
-
-uevf-ascde-modeling/
-├── data/                    # User-supplied inputs (see docs/index.md)
-├── notebooks/               # Jupyter notebooks for interactive modeling and charting
-├── docs/                    # Documentation and GitHub Pages site content
-├── outputs/                 # Generated CSVs, ASCDE rankings, plots, charts
-├── uevf/                    # Core Python package modules (config, elcc, survival, ascde, utils)
-├── main.py                  # Unified CLI runner for ELCC → Survival → ASCDE pipeline
-├── setup.py                 # Package installation script for editable install
-├── requirements.txt         # Python dependencies
-├── LICENSE                  # MIT license
-└── .gitignore               # Files and folders to ignore in Git
-
----
-
-## ⚙️ Key Scripts
-
-- `main.py` : Unified entry point for running ELCC, survival entropy, and ASCDE in one CLI  
-- `uevf/elcc.py` : Core ELCC calculation functions (baseline + penetration decay)  
-- `uevf/survival.py` : Survival curve estimation and entropy computation  
-- `uevf/ascde.py` : ASCDE score calculation module  
-- `uevf/utils.py` : I/O helper functions for CSV loading and saving  
-
----
-
-## 📊 Key Outputs
-
-- `outputs/ascde_scores.csv`: Project-level ASCDE valuations
-- `outputs/survival_entropy_report.csv`: Entropy levels by ISO, year, and technology
-- `outputs/elcc_summary.csv`: Peak-hour estimates by region and technology
-
----
+| Output | How to interpret it |
+| --- | --- |
+| `outputs/elcc_summary.csv` | [Mean capacity factor during high net-load hours](uevf/elcc.py), by region and technology, adjusted for penetration. The estimate is a proxy for effective load carrying capability. |
+| `outputs/survival_entropy_report.csv` | [Entropy in bits](uevf/survival.py) of operational status within each region and queue year. The runner groups all other statuses together. |
+| `outputs/ascde_scores.csv` | [Expected outage cost per adjusted MW](uevf/ascde.py) for each project over the specified period. The caller supplies expected unserved energy. No avoided-energy comparison is implicit. |
 
 ## Data and setup
 

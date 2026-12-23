@@ -2,7 +2,9 @@
 
 [Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
 
-The UEVF–ASCDE model uses peak-hour performance, queue outcomes and expected unserved energy to compare resources. The December studies ask what a resource score can miss when transmission limits, charging rights or procurement alternatives change.
+The [foundation paper](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124) defines Adjusted System-Level Cost of Delivered Electricity (ASCDE) in dollars per value-adjusted MWh. The Python model uses the same label for a different quantity. The [scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) divides expected outage cost by adjusted capacity.
+
+**Read the model score as dollars per adjusted MW over the input period.** For example, 10 MWh of expected unserved energy at USD 10,000/MWh costs USD 100,000. A 100 MW project with a capacity factor adjustment of 0.5 has 50 adjusted MW. The score is USD 2,000 per adjusted MW. A separate comparison against a reference system is needed to measure avoided outages.
 
 <a id="studies"></a>
 ## Three planning tests
@@ -32,13 +34,13 @@ None of the **14** cheaper reference plans widened the funding gap. At other pri
 <a id="inputs"></a>
 ## Model inputs and code
 
-The [Python runner](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/main.py) checks for all six input files before running a stage. The public repository contains the code. Supply your own configuration and data to run it.
+The [Python runner](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/main.py) checks for all six input files before running a stage. The public repository contains the code. Supply your own configuration and data using the [input schema](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/data/Readme.md).
 
 | Stage | What the code computes | Inputs |
 | --- | --- | --- |
 | [Peak-hour contribution](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/elcc.py) | A capacity factor estimate during high net-load hours, adjusted for penetration | Resource and net-load profiles with timestamps, plus penetration and decay parameters |
 | [Queue outcomes](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/survival.py) | Entropy in bits for operational status by region and queue year | Queue and operation dates, status and region |
-| [ASCDE score](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/ascde.py) | Expected unserved energy times value of lost load, divided by adjusted capacity | Queue, project-level energy, value of lost load and the preceding capacity estimates |
+| [Capacity-based score](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/ascde.py) | Expected unserved energy times value of lost load, divided by adjusted capacity | Queue, project-level expected unserved energy, value of lost load and the preceding capacity estimates |
 
 The runner reads `data/modeling_config.json` and `data/penetration_ratios.json` by default. Pass CSV files with `--resources`, `--netload`, `--queue` and `--eue`. Two default filenames end in `.xlsx`, but the [input reader](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/utils.py) expects CSV. Running the scoring stage alone also requires `outputs/elcc_summary.csv`.
 
