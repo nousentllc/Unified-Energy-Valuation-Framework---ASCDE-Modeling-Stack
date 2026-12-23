@@ -1,5 +1,8 @@
 # Unified Energy Valuation Framework – ASCDE Modeling Stack
 
+[December 2026 grid studies and model inputs](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/) · [Research catalog](https://nousentllc.github.io/Nous-enterprises/#publications)
+
+
 ## Manuscripts and preservation · December 13, 2026
 
 [Manuscript and PDF catalog](docs/ARTIFACT_CATALOG.md) · [File identities and compilation gaps](docs/artifact-manifest-2026-12-13.json).
@@ -23,7 +26,7 @@ This repository hosts the modeling architecture, scripts, and analytics pipeline
 ## 📁 Repository Structure
 
 uevf-ascde-modeling/
-├── data/                    # Sample queue data, project metadata (linked via Google Drive)
+├── data/                    # User-supplied inputs (see docs/index.md)
 ├── notebooks/               # Jupyter notebooks for interactive modeling and charting
 ├── docs/                    # Documentation and GitHub Pages site content
 ├── outputs/                 # Generated CSVs, ASCDE rankings, plots, charts
@@ -50,53 +53,24 @@ uevf-ascde-modeling/
 
 - `outputs/ascde_scores.csv`: Project-level ASCDE valuations
 - `outputs/survival_entropy_report.csv`: Entropy levels by ISO, year, and technology
-- `outputs/elcc_summary.csv`: Normalized ELCC scores by region and saturation level
-- `outputs/ascde_scores_hist.png`: Histogram of ASCDE score distribution
+- `outputs/elcc_summary.csv`: Peak-hour estimates by region and technology
 
 ---
 
-## 🔗 Data Access
+## Data and setup
 
-Due to size and volatility, primary datasets (e.g., ISO queues, ELCC tables, survival histories) are stored externally.
+The public checkout requires external inputs. See the [input guide](docs/index.md#inputs) and [command-line runner](main.py) for the file names and parameters. The three related planning studies each supply a separate replication package.
 
-📂 [Google Drive Folder](https://drive.google.com/drive/folders/your-folder-id)
-
-Use `data/README.md` for schema and access instructions.
-
----
-
-## 🚀 Getting Started
+From the repository root, inspect the available options with the following commands.
 
 ```bash
-# Clone this repo
-git clone https://github.com/nousentllc/uevf-ascde-modeling.git
-cd uevf-ascde-modeling
-
-# Create virtual environment and install dependencies
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
-
-# Run survival modeling notebook
-jupyter lab notebooks/survival_modeling.ipynb
-
-# Compute ELCC
-scripts/calc_elcc.py \
-  -r data/resource_profiles.csv \
-  -n data/netload.csv \
-  -p data/penetration.json \
-  -d data/decay_params.json \
-  --output outputs/elcc_summary.csv \
-  --plot
-
-# Compute ASCDE
-scripts/run_ascde.py \
-  -q data/queue_projects.csv \
-  -e outputs/elcc_summary.csv \
-  -u data/eue.csv \
-  --output outputs/ascde_scores.csv \
-  --plot
+python3 -m pip install -r requirements.txt
+python3 main.py --help
 ```
+
+Pass both JSON files and the four CSV files explicitly to avoid the spreadsheet defaults. Run the full pipeline to generate the capacity estimates before reusing them in standalone scoring.
 
 ---
 

@@ -1,25 +1,45 @@
-# Unified Energy Valuation Framework – ASCDE Modeling
+# Unified Energy Valuation Framework
 
-Welcome to the UEVF–ASCDE public modeling stack.
+[Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
 
-This portal includes:
+The UEVF–ASCDE model uses peak-hour performance, queue outcomes and expected unserved energy to compare resources. The December studies ask what a resource score can miss when transmission limits, charging rights or procurement alternatives change.
 
-- 📊 ELCC calculation methods
-- ⚡ ASCDE scoring scripts
-- 📈 Queue survival analytics
-- 🔗 Links to project data & model outputs
+<a id="studies"></a>
+## Three planning tests
 
-Check out the [GitHub repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) for code and instructions.
+*December 2026 · Preprints and replication packages*
 
-## 📂 Configuration Files
+These studies use constructed planning cases. Each paper includes its own model and inputs. The figures below describe the examples in those papers and do not estimate outcomes for a particular power market.
 
-The modeling stack pulls its config files from Google Drive.
+### Can one set of capacity credits work across network conditions?
 
-📁 [Drive Folder – configs/](https://drive.google.com/drive/folders/YOUR-CONFIGS-FOLDER-ID)
+Two transmission regimes on a modified 14-bus network selected the same best resource pair. Each regime admitted an exact score on its own. A common set of credits forced a worst-case error of at least **55.03 MWh** in expected unserved energy over 72 hours, even with separate risk curves. Check the risk ranking of the other portfolios before carrying credits from one regime to another.
 
-Includes:
-- `penetration_ratios.json`
-- `elcc_decay_parameters.json`
-- `modeling_parameters.json`
+[Scalar accreditation paper and files](https://doi.org/10.5281/zenodo.25311445) · [First-edition replication package](https://zenodo.org/records/25310779)
 
-Place them in your local `data/configs/` folder before running scripts.
+### What if the operator must commit before a line fails?
+
+On a modified 118-bus network, the operator could limit worst-case shortage to **5.68 MWh** by choosing a charging plan after learning which line failed. Committing to one plan in advance raised the minimum to **39.24 MWh**. Only two of 27 comparisons established a positive gap. The other 25 were inconclusive.
+
+[Preventive security paper and files](https://doi.org/10.5281/zenodo.25311314) · [First-edition replication package](https://zenodo.org/records/25310771)
+
+### Can a cheaper expansion be harder to fund?
+
+None of the **14** cheaper reference plans widened the funding gap. At other prices, two designs with reserved access did. The alternatives available to customer groups became cheaper faster than the joint project did, lowering what those groups would be willing to pay together.
+
+[Transmission funding paper and files](https://doi.org/10.5281/zenodo.25311474) · [First-edition replication package](https://zenodo.org/records/25310768)
+
+<a id="inputs"></a>
+## Model inputs and code
+
+The [Python runner](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/main.py) checks for all six input files before running a stage. The public repository contains the code. Supply your own configuration and data to run it.
+
+| Stage | What the code computes | Inputs |
+| --- | --- | --- |
+| [Peak-hour contribution](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/elcc.py) | A capacity factor estimate during high net-load hours, adjusted for penetration | Resource and net-load profiles with timestamps, plus penetration and decay parameters |
+| [Queue outcomes](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/survival.py) | Entropy in bits for operational status by region and queue year | Queue and operation dates, status and region |
+| [ASCDE score](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/ascde.py) | Expected unserved energy times value of lost load, divided by adjusted capacity | Queue, project-level energy, value of lost load and the preceding capacity estimates |
+
+The runner reads `data/modeling_config.json` and `data/penetration_ratios.json` by default. Pass CSV files with `--resources`, `--netload`, `--queue` and `--eue`. Two default filenames end in `.xlsx`, but the [input reader](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/uevf/utils.py) expects CSV. Running the scoring stage alone also requires `outputs/elcc_summary.csv`.
+
+[Repository inventory](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/main/docs/ARTIFACT_CATALOG.md) · [Complete publication catalog](https://nousentllc.github.io/Nous-enterprises/#publications)
