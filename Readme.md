@@ -6,6 +6,10 @@ Reviewed 30 December 2026 · [Transmission study](docs/index.md#outage-chronolog
 
 ### Manuscript and publication
 
+**[B22.7 · Can a day of outage data identify the better transmission upgrade?](docs/papers/Outage_Data_and_Upgrade_Choice_v1.0.pdf)** · [Summary](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#outage-day)
+
+Two outage distributions agree on every thermal unit’s status throughout the second day and on expected unserved energy for the existing grid. They still favor different transmission upgrades. The earlier 0.727771 MW threshold was specific to its sample. Seven blocks in the final series of 64 allow a reversal even with zero measurement error. All 16 tests on reconstructed 2021 and 2022 weather windows already favor CB-1 without the measurement. Validation on independent native grid years remains open.
+
 [Which outage measurements settle a transmission upgrade ranking?](docs/papers/Outage_Chronology_and_Transmission_Rankings_v1.0.pdf) is a separate 41-page working paper. [Read the study summary](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#outage-chronology).
 
 The UEVF paper defines **Adjusted System-Level Cost of Delivered Electricity** in dollars per value-adjusted MWh. This repository contains a Python screening model. The output column named `ASCDE` uses a different calculation.

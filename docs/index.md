@@ -1,10 +1,24 @@
 # Unified Energy Valuation Framework
 
-[Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Transmission working paper](#outage-chronology) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
+[Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Outage test](#outage-day) · [Earlier paper](#outage-chronology) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
 
 The [foundation paper](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124) defines Adjusted System-Level Cost of Delivered Electricity (ASCDE) in dollars per value-adjusted MWh. The Python model uses the same label for a different quantity. The [scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) divides expected outage cost by adjusted capacity.
 
 **Read the model score as dollars per adjusted MW over the input period.** For example, 10 MWh of expected unserved energy at USD 10,000/MWh costs USD 100,000. A 100 MW project with a capacity factor adjustment of 0.5 has 50 adjusted MW. The score is USD 2,000 per adjusted MW. A separate comparison against a reference system is needed to measure avoided outages.
+
+<a id="outage-day"></a>
+
+## Can a day of outage data identify the better transmission upgrade?
+
+*Justin Candler · Working paper 1.0 · December 30, 2026*
+
+[Read the paper (PDF, 40 pages)](papers/Outage_Data_and_Upgrade_Choice_v1.0.pdf) · [Nous summary](https://nousentllc.github.io/Nous-enterprises/findings.html#outage-day) · [Earlier study](#outage-chronology)
+
+Two outage distributions agree on every thermal unit’s status throughout the second day and on expected unserved energy for the existing grid. They still favor different transmission upgrades.
+
+On a 73-bus test grid, changing the order of outages in just three of 512 histories moves the weekly advantage from 1.693 MWh for CA-1 to 0.861 MWh for CB-1. Both upgrades add 100 MW at equal assumed cost. The comparison assumes a full week of foresight.
+
+The earlier 0.727771 MW threshold was specific to its sample. Seven blocks in the final series of 64 allow a reversal even with zero measurement error. All 16 tests on reconstructed 2021 and 2022 weather windows already favor CB-1 without the measurement. Validation on independent native grid years remains open.
 
 <a id="outage-chronology"></a>
 
