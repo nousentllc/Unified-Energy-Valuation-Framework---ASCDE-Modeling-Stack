@@ -1,10 +1,26 @@
 # Unified Energy Valuation Framework
 
-[Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
+[Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Transmission working paper](#outage-chronology) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
 
 The [foundation paper](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124) defines Adjusted System-Level Cost of Delivered Electricity (ASCDE) in dollars per value-adjusted MWh. The Python model uses the same label for a different quantity. The [scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) divides expected outage cost by adjusted capacity.
 
 **Read the model score as dollars per adjusted MW over the input period.** For example, 10 MWh of expected unserved energy at USD 10,000/MWh costs USD 100,000. A 100 MW project with a capacity factor adjustment of 0.5 has 50 adjusted MW. The score is USD 2,000 per adjusted MW. A separate comparison against a reference system is needed to measure avoided outages.
+
+<a id="outage-chronology"></a>
+
+## Which outage measurements settle a transmission upgrade ranking?
+
+*Justin Candler · Working paper 1.0 · December 30, 2026*
+
+[Read the paper (PDF, 41 pages)](papers/Outage_Chronology_and_Transmission_Rankings_v1.0.pdf) · [Nous research summary](https://nousentllc.github.io/Nous-enterprises/findings.html#outage-chronology)
+
+A storage operator can use an early charging opportunity to cover a later shortage. Reversing those events changes what the battery can do. A separate 73-bus reliability study compares two equal-cost 100 MW transmission uprates using the same demand and renewable generation calendar.
+
+In one block of 512 simulated histories, changing outage order in seven histories shifted the weekly advantage from **3.819 MWh for CB-1** to **0.095 MWh for CA-1** under perfect foresight. Both distributions preserved mean baseline unserved energy and the counts of each generator-state transition by hour of day. They differed on 413 of 504 dated area means.
+
+**How accurate must an extra measurement be?** With baseline loss fixed, matching the mean unavailable thermal capacity in Area 1 at 17:00 on July 25 kept CB-1 ahead. The first attainable tie required a change of approximately **0.727771 MW** from the native mean of 132.75390625 MW. The bound applies to a simulated population mean. It gives no field instrument specification.
+
+The hour was selected on these data. The reversal did not occur with causal operation, without storage or in the pooled 1,024 histories. Independent weather years remain untested. The Lean results cover mathematical statements about information and ranking. The grid dispatch is numerical.
 
 <a id="studies"></a>
 ## Three planning tests

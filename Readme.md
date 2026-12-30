@@ -2,19 +2,23 @@
 
 ## Research guide
 
-Reviewed 23 December 2026 · [Scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) · [Framework definition](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124)
+Reviewed 30 December 2026 · [Transmission study](docs/index.md#outage-chronology) · [Scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) · [Framework definition](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124)
 
 ### Manuscript and publication
+
+[Which outage measurements settle a transmission upgrade ranking?](docs/papers/Outage_Chronology_and_Transmission_Rankings_v1.0.pdf) is a separate 41-page working paper. [Read the study summary](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#outage-chronology).
 
 The UEVF paper defines **Adjusted System-Level Cost of Delivered Electricity** in dollars per value-adjusted MWh. This repository contains a Python screening model. The output column named `ASCDE` uses a different calculation.
 
 ### Findings and implications
 
+In the 73-bus study, changing outage order in seven of 512 histories reverses the ranking under weekly foresight. One dated mean selected on this sample restores CB-1. The pooled sample and causal operation retain CB-1 throughout.
+
 The code multiplies expected unserved energy (MWh) by the value of lost load (USD/MWh), then divides by capacity (MW) times `AdjustedELCC` (a fraction). The result is **USD per adjusted MW over the input period**. Compare only like periods and energy definitions.
 
 ### Verification and Lean coverage
 
-For a direct check of [compute_ascde](uevf/ascde.py), use 10 MWh, USD 10,000/MWh, 100 MW and a factor of 0.5. The score is USD 2,000 per adjusted MW. This arithmetic check covers the Python function. No Lean proof accompanies the pipeline.
+For a direct check of [compute_ascde](uevf/ascde.py), use 10 MWh, USD 10,000/MWh, 100 MW and a factor of 0.5. The score is USD 2,000 per adjusted MW. This arithmetic check covers the Python function. No Lean proof accompanies the pipeline. The transmission paper’s Lean results concern identification and a storage example. Its network calculations are numerical.
 
 ### Negative results and counterexamples
 
@@ -22,7 +26,7 @@ Doubling capacity to 200 MW halves that score even if expected unserved energy s
 
 ### Open questions
 
-Which reference system would establish the change in unserved energy caused by a project? A cost per delivered MWh also requires a delivered-energy series and the remaining system costs.
+Will the chosen hour transfer to independent weather years? Which reference system would establish the change in unserved energy caused by a project? A cost per delivered MWh also requires a delivered-energy series and the remaining system costs.
 
 ### Versions and reproduction
 
