@@ -1,6 +1,6 @@
 # Unified Energy Valuation Framework
 
-[Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Paper II](#outage-paper-ii) · [Earlier outage studies](#outage-day) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
+[Modeling repository](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack) · [Weekly outage study](#outage-paper-ii) · [Earlier outage studies](#outage-day) · [Model inputs](#inputs) · [Nous research](https://nousentllc.github.io/Nous-enterprises/#findings)
 
 The [foundation paper](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124) defines Adjusted System-Level Cost of Delivered Electricity (ASCDE) in dollars per value-adjusted MWh. The Python model uses the same label for a different quantity. The [scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) divides expected outage cost by adjusted capacity.
 
@@ -10,9 +10,9 @@ The [foundation paper](https://github.com/nousentllc/UEVF/blob/55ccee76173f30094
 
 ## When do outage records identify the better transmission upgrade?
 
-*Justin Candler · Paper II · Working paper v1.0 · December 31, 2026 · 68 pages · Preprint*
+*Justin Candler · Working paper v1.1 · December 31, 2026 · 69 pages*
 
-[Read Paper II (PDF)](papers/Paper_II_v1.0.pdf) · [Nous summary](https://nousentllc.github.io/Nous-enterprises/findings.html#outage-paper-ii)
+[DOI 10.5281/zenodo.25832356](https://doi.org/10.5281/zenodo.25832356) · [Read the PDF](https://zenodo.org/records/25832356/files/When-do-outage-records-identify-the-better-transmission-upgrade-v1.1.pdf) · [Nous summary](https://nousentllc.github.io/Nous-enterprises/findings.html#outage-paper-ii)
 
 A transmission upgrade helps when a shortage at one end of the line coincides with spare generation at the other. Can a weekly outage report tell a planner which of two lines will help more?
 
@@ -22,7 +22,7 @@ The size of the lead matters. In this August 2025 example, no distribution match
 
 These limits describe what a report permits. To see whether a choice would hold up in a new simulation, we also drew outages using failure and repair rates from another region. Across five August weeks, four of thirty comparisons supported a choice. Only two of those four decisions survived fresh draws on the same calendars. We recommend neither line for construction on this evidence.
 
-The earlier studies below explain why the analysis moved from [one selected hour](#outage-chronology) to [a complete day](#outage-day) and then to joint weekly records. Both earlier studies use two 100 MW upgrades. Paper II’s main comparison uses 100 MW for CA-1 and 75 MW for CB-1.
+The earlier studies below explain why the analysis moved from [one selected hour](#outage-chronology) to [a complete day](#outage-day) and then to joint weekly records. Both earlier studies use two 100 MW upgrades. The main comparison in the weekly study uses 100 MW for CA-1 and 75 MW for CB-1.
 
 <a id="outage-day"></a>
 
