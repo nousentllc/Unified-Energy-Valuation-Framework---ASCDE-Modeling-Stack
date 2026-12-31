@@ -6,6 +6,16 @@ Reviewed 30 December 2026 · [Transmission study](docs/index.md#outage-chronolog
 
 ### Manuscript and publication
 
+**[Paper II · When do outage records identify the better transmission upgrade?](docs/papers/Paper_II_v1.0.pdf)** · [Summary](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#outage-paper-ii)
+
+A transmission upgrade helps when a shortage at one end of the line coincides with spare generation at the other. Can a weekly outage report tell a planner which of two lines will help more?
+
+On a 73-bus test grid, every distribution consistent with the report in the original simulation library favored CA-1. Pairing the same generator histories with different histories in neighboring areas made CB-1 the better choice under both storage policies. The weekly report and the expected shortfall on the existing grid were unchanged.
+
+The size of the lead matters. In this August 2025 example, no distribution matching the report exactly could give CB-1 a lead of 1% of baseline shortfall. We then allowed each of six reported distributions to differ from its reference by 0.15% in total variation, while limiting the underlying probability shift to 1%. A cap of 847 parts per million on the new combinations still ruled out that lead. At 848 it became possible.
+
+These limits describe what a report permits. To see whether a choice would hold up in a new simulation, we also drew outages using failure and repair rates from another region. Across five August weeks, four of thirty comparisons supported a choice. Only two of those four decisions survived fresh draws on the same calendars. We recommend neither line for construction on this evidence.
+
 **[B22.7 · Can a day of outage data identify the better transmission upgrade?](docs/papers/Outage_Data_and_Upgrade_Choice_v1.0.pdf)** · [Summary](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#outage-day)
 
 Two outage distributions agree on every thermal unit’s status throughout the second day and on expected unserved energy for the existing grid. They still favor different transmission upgrades. The earlier 0.727771 MW threshold was specific to its sample. Seven blocks in the final series of 64 allow a reversal even with zero measurement error. All 16 tests on reconstructed 2021 and 2022 weather windows already favor CB-1 without the measurement. Validation on independent native grid years remains open.
