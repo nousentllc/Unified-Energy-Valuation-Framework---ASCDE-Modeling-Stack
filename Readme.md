@@ -1,5 +1,11 @@
 # Unified Energy Valuation Framework – ASCDE Modeling Stack
 
+**[Can Incomplete Generator Outage Records Reverse Transmission Investment Decisions?](https://nousentllc.github.io/Nous-enterprises/findings.html#generator-outage-records)**
+
+[Read the PDF](https://nousentllc.github.io/Nous-enterprises/papers/generator-outage-records/OutageRecords.pdf) · [TeX, Lean and experiments (ZIP)](https://nousentllc.github.io/Nous-enterprises/papers/generator-outage-records/OutageRecords-Preprint.zip) · [Nous summary](https://nousentllc.github.io/Nous-enterprises/findings.html#generator-outage-records)
+
+On a synthetic 17-bus grid, two patterns of generator availability produce the same distribution of reports. Each favors a different upgrade by 1 MWh of expected unserved energy. In one pattern, the reports hide available generation on just 2/3977 of the probability mass (about 0.05%). Equalizing the line ratings removes this reversal. The example shows how network limits can magnify a reporting error. Whether this happens in Texas or California remains open. The study uses no operator event histories.
+
 ## Research guide
 
 Reviewed 30 December 2026 · [Transmission study](docs/index.md#outage-chronology) · [Scoring function](https://github.com/nousentllc/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/blob/530929e311691c9fa5a1f2c4c9ac40002ff5356f/uevf/ascde.py#L9-L39) · [Framework definition](https://github.com/nousentllc/UEVF/blob/55ccee76173f300948586b1b7362f2938f406d99/UEVF.tex#L1072-L1124)

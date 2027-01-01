@@ -6,6 +6,20 @@ The [foundation paper](https://github.com/nousentllc/UEVF/blob/55ccee76173f30094
 
 **Read the model score as dollars per adjusted MW over the input period.** For example, 10 MWh of expected unserved energy at USD 10,000/MWh costs USD 100,000. A 100 MW project with a capacity factor adjustment of 0.5 has 50 adjusted MW. The score is USD 2,000 per adjusted MW. A separate comparison against a reference system is needed to measure avoided outages.
 
+<a id="generator-outage-records"></a>
+
+## Can Incomplete Generator Outage Records Reverse Transmission Investment Decisions?
+
+*Justin Candler · Preprint v1.0 · January 1, 2027 · 49 pages*
+
+[Read the PDF](https://nousentllc.github.io/Nous-enterprises/papers/generator-outage-records/OutageRecords.pdf) · [TeX, Lean and experiments (ZIP)](https://nousentllc.github.io/Nous-enterprises/papers/generator-outage-records/OutageRecords-Preprint.zip) · [Nous summary](https://nousentllc.github.io/Nous-enterprises/findings.html#generator-outage-records)
+
+A generator returns to service just before peak demand, but its outage report still lists it as unavailable. Could that delay change which transmission line a planner should upgrade?
+
+On a synthetic 17-bus grid, two patterns of generator availability produce the same distribution of reports. Each favors a different upgrade by 1 MWh of expected unserved energy. In one pattern, the reports hide available generation on just 2/3977 of the probability mass (about 0.05%). Equalizing the line ratings removes this reversal.
+
+The example shows how network limits can magnify a reporting error. Whether this happens in Texas or California remains open. The study uses no operator event histories. The companion includes 63 Lean proof targets for selected mathematical steps. CC BY 4.0 excludes the Nous logo and separately licensed third-party material.
+
 <a id="outage-paper-ii"></a>
 
 ## When do outage records identify the better transmission upgrade?
