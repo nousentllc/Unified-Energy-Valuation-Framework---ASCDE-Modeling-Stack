@@ -12,7 +12,7 @@ The [foundation paper](https://github.com/nousentllc/UEVF/blob/55ccee76173f30094
 
 *Justin Candler · Working paper v1.1 · December 31, 2026 · 69 pages*
 
-[DOI 10.5281/zenodo.25832356](https://doi.org/10.5281/zenodo.25832356) · [Read the PDF](https://zenodo.org/records/25832356/files/When-do-outage-records-identify-the-better-transmission-upgrade-v1.1.pdf) · [Nous summary](https://nousentllc.github.io/Nous-enterprises/findings.html#outage-paper-ii)
+[DOI 10.5281/zenodo.25832356](https://doi.org/10.5281/zenodo.25832356) · [Hexagon](https://hexagonmath.org/abs/2612.13252v1) · [Read the PDF](https://zenodo.org/records/25832356/files/When-do-outage-records-identify-the-better-transmission-upgrade-v1.1.pdf) · [Nous summary](https://nousentllc.github.io/Nous-enterprises/findings.html#outage-paper-ii)
 
 A transmission upgrade helps when a shortage at one end of the line coincides with spare generation at the other. Can a weekly outage report tell a planner which of two lines will help more?
 

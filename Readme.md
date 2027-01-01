@@ -6,7 +6,7 @@ Reviewed 30 December 2026 · [Transmission study](docs/index.md#outage-chronolog
 
 ### Manuscript and publication
 
-**[When do outage records identify the better transmission upgrade?](https://zenodo.org/records/25832356/files/When-do-outage-records-identify-the-better-transmission-upgrade-v1.1.pdf)** · [DOI 10.5281/zenodo.25832356](https://doi.org/10.5281/zenodo.25832356) · [Summary](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#outage-paper-ii)
+**[When do outage records identify the better transmission upgrade?](https://zenodo.org/records/25832356/files/When-do-outage-records-identify-the-better-transmission-upgrade-v1.1.pdf)** · [DOI 10.5281/zenodo.25832356](https://doi.org/10.5281/zenodo.25832356) · [Hexagon](https://hexagonmath.org/abs/2612.13252v1) · [Summary](https://nousentllc.github.io/Unified-Energy-Valuation-Framework---ASCDE-Modeling-Stack/#outage-paper-ii)
 
 A transmission upgrade helps when a shortage at one end of the line coincides with spare generation at the other. Can a weekly outage report tell a planner which of two lines will help more?
 
